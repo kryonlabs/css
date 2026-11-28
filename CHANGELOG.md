@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Share the published GPU image lifecycle with native and WebGL2 hosts.
+
 - Share published Ziran bbaac5e4 and Kryon f2156efb with native GPU image consumers.
 
 - Build against published Ziran ef3f600d and Kryon 04a6d240 so current TSX applications resolve one Kryon revision. Compose the existing integration and motion fixtures through public TSX components; retain native CSS policies and behavior assertions. End borrowed style and paint inspections before rebuilding rules or ending their frame.

@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Share published Ziran bbaac5e4 and Kryon f2156efb with native GPU image consumers.
+
 - Build against published Ziran ef3f600d and Kryon 04a6d240 so current TSX applications resolve one Kryon revision. Compose the existing integration and motion fixtures through public TSX components; retain native CSS policies and behavior assertions. End borrowed style and paint inspections before rebuilding rules or ending their frame.
 
 - Compile each native behavior test, conformance program, sanitizer fixture and the CSS tool once, keeping their existing C flags and assertions. Rebuild the tool when its manifest, lock or build recipe changes. Run the emitted ZX bundle directly and preserve compiler failures.

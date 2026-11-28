@@ -2,7 +2,7 @@
 
 ## Unreleased
 
-- Build against published Ziran fe57aa00 and Kryon 0724d828 so current TSX applications resolve one Kryon revision. Compose the existing integration and motion fixtures through public TSX components; retain native CSS policies and behavior assertions. End borrowed style and paint inspections before rebuilding rules or ending their frame.
+- Build against published Ziran f1521147 and Kryon 6dd57498 so current TSX applications resolve one Kryon revision. Compose the existing integration and motion fixtures through public TSX components; retain native CSS policies and behavior assertions. End borrowed style and paint inspections before rebuilding rules or ending their frame.
 
 - Compile each native behavior test, conformance program, sanitizer fixture and the CSS tool once, keeping their existing C flags and assertions. Rebuild the tool when its manifest, lock or build recipe changes. Run the emitted ZX bundle directly and preserve compiler failures.
 

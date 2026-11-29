@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Use Kryon's published Android frame readiness, portable audio and asset fixes.
+
 - Align native CSS consumers with Kryon’s shared screenshot carousel.
 
 - Share the published native TSX ownership fixes and in-process desktop ZX

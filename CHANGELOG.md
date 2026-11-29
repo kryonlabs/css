@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Pin Kryon 71a62c5a with Ziran bbaac5e4 for the shared TSX consumer graph.
+
 - Share the published GPU image lifecycle with native and WebGL2 hosts.
 
 - Share published Ziran bbaac5e4 and Kryon f2156efb with native GPU image consumers.

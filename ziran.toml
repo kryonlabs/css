@@ -8,7 +8,7 @@ ref = "bbaac5e493973e616e90f1f7ac84dfeb32134194"
 
 [dependencies.kryon]
 git = "https://git.waozi.xyz/kryonlabs/kryon.git"
-ref = "71a62c5a0d94960863338b25e8927eb1a78baae0"
+ref = "22a3120fd316033f49415de0de5618a7c417cc95"
 
 [exports]
 Css = "src/Css/module.zi"

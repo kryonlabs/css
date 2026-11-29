@@ -2,8 +2,8 @@
 
 ## Unreleased
 
-- Pin Kryon 22a3120f with Ziran bbaac5e4 for the shared TSX consumer graph
-  and native project build helpers.
+- Pin Kryon de391af5 with Ziran bbaac5e4 for the shared TSX consumer graph
+  and native project build helpers with owned fingerprint scratch.
 
 - Share the published GPU image lifecycle with native and WebGL2 hosts.
 

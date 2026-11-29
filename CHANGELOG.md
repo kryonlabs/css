@@ -2,6 +2,9 @@
 
 ## Unreleased
 
+- Share the published native TSX ownership fixes and in-process desktop ZX
+  platform with new Kryon projects.
+
 - Use the published Kryon shader pinning fix for native Go rendering.
 
 - Share the published Ziran stream and Kryon tray fixes for native C and Go applications.

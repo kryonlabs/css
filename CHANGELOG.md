@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Use the published Kryon shader pinning fix for native Go rendering.
+
 - Share the published Ziran stream and Kryon tray fixes for native C and Go applications.
 
 - Share the ZX Store graph: Kryon d9babb37 clickable app cards and Ziran c4516e81.

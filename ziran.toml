@@ -4,11 +4,11 @@ module_roots = ["src", "tests", "tools"]
 
 [toolchain]
 git = "https://git.waozi.xyz/ziranlang/ziran.git"
-ref = "bbaac5e493973e616e90f1f7ac84dfeb32134194"
+ref = "c4516e817c5d12d415a3bb2615710635567c6599"
 
 [dependencies.kryon]
 git = "https://git.waozi.xyz/kryonlabs/kryon.git"
-ref = "18a629debbe88e8b114651c10a4c25bf3fb0b0f8"
+ref = "d9babb3703c12a560391aa75a6ae44e4f8a46edc"
 
 [exports]
 Css = "src/Css/module.zi"

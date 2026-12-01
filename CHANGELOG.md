@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Pin Kryon to b0636e491 with the deterministic AVIF pin.
+
 - Align the shared TSX dependencies with Kryon 5a08a314.
 
 - Use the shared Ziran 52aa4063 and Kryon 7f9c3c48 toolchain for typed TSX

@@ -138,7 +138,7 @@ export function CardWithChild(session: Session, outer: NativeLayout.Props, card:
     return Column({session: session, props: outer, children: (): void => {
         results[s32(0)].before = PendingPaintCount(session);
         results[s32(0)].card = Column({session: session, props: card, children: (): void => {
-            Box({session: session, props: child});
+            <Box session={session} props={child}/>;
         }});
     }});
 }
@@ -150,7 +150,7 @@ export function FillBody(session: Session, shell: NativeLayout.Props, side: Nati
     return Row({session: session, props: shell, children: (): void => {
         results[s32(0)].side = Column({session: session, props: side, children: (): void => {}});
         results[s32(0)].main = Column({session: session, props: main, children: (): void => {
-            Text({session: session, props: text});
+            <Text session={session} props={text}/>;
             results[s32(0)].title = TreeSubmittedBounds(session, TreeSubmittedCount(session) - s32(1));
             results[s32(0)].grow = Column({session: session, props: grow, children: (): void => {}});
             results[s32(0)].row = Row({session: session, props: row, children: (): void => {
@@ -170,7 +170,7 @@ export function PercentBody(session: Session, shell: NativeLayout.Props, half: N
         results[s32(0)].limited = Column({session: session, props: limited, children: (): void => {}});
         results[s32(0)].loose = Column({session: session, props: loose, children: (): void => {
             results[s32(0)].tall = Column({session: session, props: tall, children: (): void => {
-                Box({session: session, props: child});
+                <Box session={session} props={child}/>;
             }});
         }});
         results[s32(0)].share = Row({session: session, props: share, children: (): void => {}});
@@ -187,7 +187,7 @@ export function ContextBody(session: Session, outer: NativeLayout.Props, panel: 
         Support.CheckContextStage(s32(0));
         results[s32(0)].panel = Column({session: session, props: panel, children: (): void => {
             Support.CheckContextStage(s32(1));
-            Box({session: session, props: sibling});
+            <Box session={session} props={sibling}/>;
             Support.CheckContextStage(s32(2));
             results[s32(0)].inner = Column({session: session, props: inner, children: (): void => {
                 Support.CheckContextStage(s32(3));
@@ -196,59 +196,62 @@ export function ContextBody(session: Session, outer: NativeLayout.Props, panel: 
     }});
 }
 
+function SiblingInner(session: Session, box: NativeBox.Props, text_a: NativeText.Props,
+        text_b: NativeText.Props, text_c: NativeText.Props, kind: s32): void {
+    if (kind === s32(0)) {
+        Support.CheckSiblingStage(s32(0));
+        Support.CheckSiblingStage(s32(1));
+        Support.CheckSiblingStage(s32(2));
+        Support.CheckSiblingStage(s32(3));
+        <Box session={session} props={box}/>;
+        Support.CheckSiblingStage(s32(4));
+        Support.CheckSiblingStage(s32(5));
+        Support.CheckSiblingStage(s32(6));
+        <Text session={session} props={text_a}/>;
+        Support.CheckSiblingStage(s32(7));
+        <Text session={session} props={text_b}/>;
+        <Text session={session} props={text_c}/>;
+    } else if (kind === s32(1)) {
+        Support.CheckSiblingStage(s32(9));
+        Support.CheckSiblingStage(s32(10));
+        <Box session={session} props={box}/>;
+        <Text session={session} props={text_a}/>;
+        <Text session={session} props={text_b}/>;
+        Support.CheckSiblingStage(s32(11));
+        Support.CheckSiblingStage(s32(12));
+        <Text session={session} props={text_c}/>;
+    } else if (kind === s32(2)) {
+        <Box session={session} props={box}/>;
+        <Text session={session} props={text_a}/>;
+        <Text session={session} props={text_b}/>;
+        Support.CheckSiblingStage(s32(15));
+        Support.CheckSiblingStage(s32(16));
+    } else {
+        <Box session={session} props={box}/>;
+        <Text session={session} props={text_a}/>;
+        Support.CheckSiblingStage(s32(17));
+        <Text session={session} props={text_b}/>;
+        Support.CheckSiblingStage(s32(18));
+    }
+}
+
 export function SiblingFrame(session: Session, outer: NativeLayout.Props, first: NativeLayout.Props,
         box: NativeBox.Props, text_a: NativeText.Props, text_b: NativeText.Props,
         text_c: NativeText.Props, second: NativeLayout.Props, solo: NativeText.Props,
         kind: s32): NativeLayout.LayoutContainer {
     return Column({session: session, props: outer, children: (): void => {
-        Column({session: session, props: first, children: (): void => {
-            if (kind === s32(0)) {
-                Support.CheckSiblingStage(s32(0));
-                Support.CheckSiblingStage(s32(1));
-                Support.CheckSiblingStage(s32(2));
-                Support.CheckSiblingStage(s32(3));
-                Box({session: session, props: box});
-                Support.CheckSiblingStage(s32(4));
-                Support.CheckSiblingStage(s32(5));
-                Support.CheckSiblingStage(s32(6));
-                Text({session: session, props: text_a});
-                Support.CheckSiblingStage(s32(7));
-                Text({session: session, props: text_b});
-                Text({session: session, props: text_c});
-            } else if (kind === s32(1)) {
-                Support.CheckSiblingStage(s32(9));
-                Support.CheckSiblingStage(s32(10));
-                Box({session: session, props: box});
-                Text({session: session, props: text_a});
-                Text({session: session, props: text_b});
-                Support.CheckSiblingStage(s32(11));
-                Support.CheckSiblingStage(s32(12));
-                Text({session: session, props: text_c});
-            } else if (kind === s32(2)) {
-                Box({session: session, props: box});
-                Text({session: session, props: text_a});
-                Text({session: session, props: text_b});
-                Support.CheckSiblingStage(s32(15));
-                Support.CheckSiblingStage(s32(16));
-            } else {
-                Box({session: session, props: box});
-                Text({session: session, props: text_a});
-                Support.CheckSiblingStage(s32(17));
-                Text({session: session, props: text_b});
-                Support.CheckSiblingStage(s32(18));
-            }
-        }});
+        <Column session={session} props={first}>{SiblingInner(session, box, text_a, text_b, text_c, kind)}</Column>;
         if (kind === s32(0)) {
-            Column({session: session, props: second, children: (): void => {
-                Support.CheckSiblingStage(s32(8));
-                Text({session: session, props: solo});
-            }});
+            <Column session={session} props={second}>
+                {Support.CheckSiblingStage(s32(8))}
+                <Text session={session} props={solo}/>
+            </Column>;
         } else if (kind === s32(1)) {
-            Column({session: session, props: second, children: (): void => {
-                Support.CheckSiblingStage(s32(13));
-                Support.CheckSiblingStage(s32(14));
-                Text({session: session, props: solo});
-            }});
+            <Column session={session} props={second}>
+                {Support.CheckSiblingStage(s32(13))}
+                {Support.CheckSiblingStage(s32(14))}
+                <Text session={session} props={solo}/>
+            </Column>;
         }
     }});
 }
@@ -256,17 +259,20 @@ export function SiblingFrame(session: Session, outer: NativeLayout.Props, first:
 export function GradientCard(session: Session, props: NativeLayout.Props, face: StyleData,
         child: NativeBox.Props): NativeLayout.LayoutContainer {
     return StyledBox({session: session, props: props, face: face, children: (): void => {
-        Box({session: session, props: child});
+        <Box session={session} props={child}/>;
     }});
 }
 
 export function TransformedBox(session: Session, key: u64, class_name: string, bounds: Rectangle,
         text: boolean): NativeLayout.LayoutContainer {
-    return Column({session: session,
-        props: {key: key + u64(1), class_name: StyleClass(class_name), bounds: bounds},
-        children: (): void => {
-            if (text) {
-                Text({session: session, props: {key: key + u64(2), text: "Save"}});
-            }
-        }});
+    const props: NativeLayout.Props = {bounds: bounds, gap: s32(0), padding: s32(0),
+        row_gap: s32(0), column_gap: s32(0), padding_x: s32(0), padding_y: s32(0),
+        gap_override: false, padding_override: false, row_gap_override: false,
+        column_gap_override: false, padding_x_override: false, padding_y_override: false,
+        key: key + u64(1), id: s32(0), class_name: StyleClass(class_name)};
+    return Column({session: session, props: props, children: (): void => {
+        if (text) {
+            <Text session={session} props={{key: key + u64(2), text: "Save"}}/>;
+        }
+    }});
 }

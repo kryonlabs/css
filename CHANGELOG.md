@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Pin Ziran 0.10.2 and Kryon e29b5dcbc with its deterministic Android AVIF build.
+
 - Pin Kryon to b0636e491 with the deterministic AVIF pin.
 
 - Align the shared TSX dependencies with Kryon 5a08a314.

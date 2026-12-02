@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Align the checked toolchain with Kryon’s clipboard lifetime fix.
+
 - Pin Kryon to e90355f1.
 
 - Pin Ziran 0.10.5 and Kryon 34e7b7154 with the Android JNI containment fixes, and align the integration fixtures with strict TSX props.

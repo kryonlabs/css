@@ -2,6 +2,8 @@
 
 ## Unreleased
 
+- Share Kryon’s checked TypeScript project-host support with app consumers.
+
 - Align the checked toolchain with Kryon’s clipboard lifetime fix.
 
 - Pin Kryon to e90355f1.
